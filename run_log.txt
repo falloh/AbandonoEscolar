@@ -1,0 +1,80 @@
+Registros: 4424 | Columnas predictoras: 36
+Dropout (1): 1421 | No Dropout (0): 3003
+Entrenamiento: 3539 | Prueba: 885
+
+=== 3. VALIDACION CRUZADA 5 PLIEGUES (entrenamiento, umbral 0.50) ===
+                           Modelo    Exactitud    Precision       Recall           F1
+Random Forest (base, 200 arboles) 87.03 ± 0.65 86.33 ± 1.90 70.89 ± 0.79 77.84 ± 1.01
+              Regresion Logistica 86.86 ± 1.55 85.18 ± 3.55 71.68 ± 2.56 77.81 ± 2.49
+                Arbol de Decision 79.80 ± 1.12 68.04 ± 1.67 70.01 ± 2.04 69.00 ± 1.75
+         Gradient Boosting (base) 87.31 ± 0.82 85.58 ± 1.94 72.82 ± 2.20 78.66 ± 1.49 
+
+=== 4. AJUSTE DE HIPERPARAMETROS ===
+[Random Forest] mejores parametros: {'class_weight': 'balanced', 'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}
+   CV -> Exactitud 86.66 | Recall 76.69 | F1 78.70 (179s)
+[Gradient Boosting] mejores parametros: {'learning_rate': 0.05, 'max_depth': 4, 'n_estimators': 100, 'subsample': 0.8}
+   CV -> Exactitud 88.05 | Recall 74.05 | F1 79.92 (88s)
+
+=== 5. FIJACION DEL UMBRAL (CV sobre entrenamiento) ===
+--- Umbral CV: Random Forest ajustado ---
+        Exactitud  Precision  Recall     F1
+Umbral                                     
+0.30        79.94      63.52   88.21  73.86
+0.35        82.54      68.21   85.49  75.88
+0.40        84.37      72.81   81.97  77.12
+0.45        85.62      76.66   79.42  78.01
+0.50        86.55      80.40   76.87  78.60
+=> Umbral elegido: 0.5
+
+--- Umbral CV: Gradient Boosting ajustado ---
+        Exactitud  Precision  Recall     F1
+Umbral                                     
+0.30        85.25      74.90   81.35  77.99
+0.35        86.58      79.14   79.07  79.10
+0.40        87.09      81.48   77.40  79.39
+0.45        87.62      83.90   76.08  79.80
+0.50        88.05      86.80   74.05  79.92
+=> Umbral elegido: 0.5
+
+=== 6. EVALUACION FINAL EN PRUEBA ===
+                                  Modelo  Exactitud  Precision  Recall    F1
+    Random Forest ajustado (umbral 0.50)      88.02      82.48   79.58 81.00
+Gradient Boosting ajustado (umbral 0.50)      87.80      85.48   74.65 79.70
+       Regresion Logistica (umbral 0.50)      88.59      88.94   73.59 80.54
+         Arbol de Decision (umbral 0.50)      79.66      66.77   72.89 69.70 
+
+Matrices de confusion (filas = real [No Dropout, Dropout]; columnas = predicho):
+
+Random Forest ajustado (umbral 0.50)
+   TN=553  FP=48
+   FN=58  TP=226
+
+Gradient Boosting ajustado (umbral 0.50)
+   TN=565  FP=36
+   FN=72  TP=212
+
+Regresion Logistica (umbral 0.50)
+   TN=575  FP=26
+   FN=75  TP=209
+
+Arbol de Decision (umbral 0.50)
+   TN=498  FP=103
+   FN=77  TP=207
+
+=== Top 5 variables mas importantes ===
+
+Random Forest ajustado
+Curricular units 2nd sem (approved)    15.78%
+Curricular units 2nd sem (grade)        11.4%
+Curricular units 1st sem (approved)     8.64%
+Curricular units 1st sem (grade)        6.79%
+Tuition fees up to date                 5.92%
+
+Gradient Boosting ajustado
+Curricular units 2nd sem (approved)     54.6%
+Tuition fees up to date                10.43%
+Age at enrollment                       3.84%
+Curricular units 2nd sem (enrolled)     3.22%
+Curricular units 1st sem (approved)     3.13%
+
+Guardados: modelo_rf.joblib (36 columnas, umbral 0.5) y defaults.json (36 campos)
