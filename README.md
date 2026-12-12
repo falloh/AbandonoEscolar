@@ -1,4 +1,4 @@
-# 🎓 Predicción de riesgo de deserción estudiantil
+# Predicción de riesgo de deserción estudiantil
 
 Proyecto final de **Fundamentos de Inteligencia Artificial**.
 Un modelo de Random Forest que estima la probabilidad de que un estudiante abandone sus estudios, con una interfaz web sencilla hecha en Streamlit.
